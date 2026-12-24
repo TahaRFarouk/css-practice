@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS practice: move the boxes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 data-text="title"></h1>
+  <button type="button" id="language"></button>
+</header>
+<main>
+  <section class="lesson">
+    <nav id="levels"></nav>
+    <h2 id="task-title"></h2>
+    <p id="task"></p>
+    <label for="code" data-text="write"></label>
+    <div class="editor" dir="ltr">
+      <span>.board {</span>
+      <textarea id="code" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <span>}</span>
+    </div>
+    <p id="message" role="status"></p>
+    <div class="buttons">
+      <button type="button" id="next" data-text="next" disabled></button>
+      <button type="button" class="second" id="hint" data-text="hint"></button>
+      <button type="button" class="second" id="reset" data-text="reset"></button>
+    </div>
+  </section>
+  <section class="result">
+    <p data-text="goal"></p>
+    <div class="stage" dir="ltr">
+      <div class="board target" id="target" aria-hidden="true"></div>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+</main>
+<script src="levels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

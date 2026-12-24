@@ -1,0 +1,42 @@
+:root { --ink: #22212b; --red: #c93a1e; --grey: #ecebe8; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; font: 18px/1.55 Verdana, Tahoma, "Segoe UI", sans-serif; }
+button, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid #1668c7; outline-offset: 2px; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px max(20px, calc((100% - 1120px) / 2)); border-bottom: 3px solid var(--ink); }
+h1 { margin: 0; font-size: 24px; line-height: 1.25; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; max-width: 1160px; margin: 0 auto; padding: 32px 20px 64px; }
+h2 { margin: 24px 0 6px; font-size: 26px; line-height: 1.25; }
+p { margin: 0 0 18px; }
+code { padding: 1px 5px; background: var(--grey); font-size: .95em; direction: ltr; unicode-bidi: isolate; }
+
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+nav button { width: 44px; height: 44px; border: 2px solid var(--ink); background: #fff; cursor: pointer; }
+nav button.done { background: #cfe9d4; }
+nav button[aria-current] { background: var(--ink); color: #fff; }
+
+label { display: block; margin-bottom: 6px; font-weight: 700; }
+.editor { padding: 14px 18px; background: var(--ink); color: #fff; font: 17px/1.6 Consolas, "Courier New", monospace; }
+textarea { display: block; width: 100%; padding: 4px 4px 4px 24px; border: 0; background: #34323f; color: #fff; font: inherit; resize: vertical; }
+#message { min-height: 28px; margin: 14px 0; font-weight: 700; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.buttons button, #language { min-height: 46px; padding: 0 20px; border: 2px solid var(--red); background: var(--red); color: #fff; cursor: pointer; }
+.buttons button:disabled { border-color: #77747f; background: #fff; color: #5f5c67; cursor: not-allowed; }
+.buttons .second, #language { border-color: var(--ink); background: #fff; color: var(--ink); }
+
+/* Two boards on top of each other: the goal (dashed) and the student's boxes */
+.stage { position: relative; max-width: 460px; height: 340px; background: var(--grey); }
+.board { position: absolute; inset: 0; padding: 12px; }
+.box { width: 64px; height: 64px; display: grid; place-items: center; background: var(--red); color: #fff; font-weight: 700; }
+.wide .box { width: 92px; }
+.stretch .box { width: auto; }
+.target .box { border: 3px dashed var(--ink); background: none; }
+.solved .box { background: #23713c; }
+
+@media (max-width: 800px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 20px; }
+  .result { order: -1; }
+  .stage { height: 300px; }
+  h1 { font-size: 20px; }
+}
